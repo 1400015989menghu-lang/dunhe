@@ -1,0 +1,49 @@
+server:
+  port: 9105
+  servlet:
+    context-path: /salary
+management:
+  port: 9505
+  security:
+    enabled: false
+spring: 
+  application:
+    name: project-sync-dunhe
+    mainclass: com.cornucopia.DunHeApplication
+  profiles:
+    active: prod
+  http:
+    multipart:
+      max-file-size: 100Mb
+      max-request-size: 100Mb
+      enabled: true
+      file-size-threshold: 0
+
+swagger:
+  enable: true
+  application-name: ${spring.application.name}
+  application-version: 1.0
+  application-description: openapi v3
+  try-host: http://localhost:${server.port}
+
+mybatis-plus:
+  configuration:
+    cache-enabled: false
+  type-aliases-package: com.cornucopia.entity
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+com:
+  cornucopia:
+    loginInterceptorLocal: true
+    loginLimit: true
+
+#分页插件
+pagehelper:
+  helper-dialect: mysql
+  reasonable: false
+  support-methods-arguments: true
+  params: count=countSql
+
+knife4j:
+  #开启增强配置
+  enable: true

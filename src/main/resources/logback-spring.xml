@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="true">
+    <!-- 读取yml变量 -->
+    <springProperty scope="context" name="logLevel" source="logging.pattern.level" defaultValue="info"/>
+    <springProperty scope="context" name="logPath" source="logging.file.path" defaultValue="/data/logs/"/>
+    <springProperty scope="context" name="logAppender" source="logging.appender" defaultValue="file"/>
+    <springProperty scope="context" name="serverName" source="spring.application.name" defaultValue="micro-server"/>
+    <!-- 日志最大的历史 60天 -->
+    <property name="maxHistory" value="90"/>
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符-->
+            <pattern>%date{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%-5level] %logger{36} {%file:%line}-%message%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    <!-- ch.qos.logback.core.rolling.RollingFileAppender 文件日志输出 -->
+    <appender name="file"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!--日志输出位置 可相对、和绝对路径 -->
+            <fileNamePattern>${logPath}/${serverName}/${serverName}.%d{yyyy-MM-dd}.log
+            </fileNamePattern>
+            <maxHistory>${maxHistory}</maxHistory>
+        </rollingPolicy>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符-->
+            <pattern>%date{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%-5level] %logger{36} {%file:%line}- %message%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    <!-- 日志级别 -->
+    <root>
+        <level value="${logLevel}"/>
+        <appender-ref ref="${logAppender}"/>
+    </root>
+</configuration>
